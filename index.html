@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang='tr'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<meta name='description' content='Bir Zamanlar Kafe: köz kahvesi, ev yapımı tatlılar, plak akşamları ve eski günlerin sıcaklığı.'>
+<title>Bir Zamanlar Kafe | Eski günlerin kahvesi</title>
+<link href='https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Lora:ital@0;1&family=Playfair+Display:ital,wght@0,600;1,400&family=Special+Elite&display=swap' rel='stylesheet'>
+<style>
+:root{--krem:#f5ecd9;--sepya:#d9c3a0;--kahve:#4a2f1d;--koyu:#2b1a10;--bordo:#7a2630;--altin:#b8893b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',serif;background:var(--krem);color:var(--kahve);line-height:1.7;overflow-x:hidden}
+/* Eski film greni (kağıt dokusu) */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27200%27%20height=%27200%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.8%27%20numOctaves=%273%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23n%29%27%20opacity=%27.5%27/%3E%3C/svg%3E)}
+h1,h2,h3{font-family:'Special Elite',monospace;font-weight:normal}
+.ilerleme{position:fixed;top:0;left:0;height:3px;width:0;background:var(--altin);z-index:30}
+
+/* Menü çubuğu */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(43,26,16,.93);backdrop-filter:blur(6px);border-bottom:2px solid var(--altin)}
+.logo{font-family:'Special Elite',monospace;color:var(--krem);font-size:1.4rem;text-decoration:none}
+.logo span{color:var(--altin)}
+nav ul{list-style:none;display:flex;gap:26px;align-items:center}
+nav ul a{color:var(--sepya);text-decoration:none;font-size:.95rem;letter-spacing:1px;transition:.3s}
+nav ul a:hover{color:var(--altin)}
+nav ul a.rez{border:2px solid var(--altin);padding:5px 14px;color:var(--krem)}
+nav ul a.rez:hover{background:var(--altin);color:var(--koyu)}
+.burger{display:none;background:none;border:0;color:var(--krem);font-size:1.9rem;cursor:pointer}
+
+/* Karşılama */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:120px 6% 60px;color:var(--krem);background:radial-gradient(circle at 75% 50%,rgba(184,137,59,.28),transparent 55%),linear-gradient(160deg,#3a2415,#1f120a)}
+.rozet{display:inline-block;font-family:'Special Elite',monospace;font-size:.85rem;border:1px solid currentColor;padding:3px 12px;margin-bottom:14px;letter-spacing:1px}
+.rozet.yesil{color:#9fd18b}
+.rozet.kirmizi{color:#e59a8f}
+.hero small{display:block;font-family:'Caveat',cursive;font-size:1.7rem;color:var(--altin)}
+.hero h1{font-size:clamp(3rem,9vw,6rem);line-height:1.05;margin:6px 0 10px;text-shadow:3px 3px 0 var(--bordo)}
+.yazi-satir{font-family:'Special Elite',monospace;font-size:1.3rem;color:var(--altin);min-height:2rem;margin-bottom:10px}
+.yazi-satir::after{content:'|';animation:yan 1s steps(1) infinite}
+@keyframes yan{50%{opacity:0}}
+.hero p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;color:var(--sepya);max-width:460px;margin-bottom:30px}
+.btn{display:inline-block;background:var(--bordo);color:var(--krem);padding:13px 30px;text-decoration:none;font-family:'Special Elite',monospace;border:2px solid var(--altin);cursor:pointer;font-size:1rem;transition:.3s}
+.btn:hover{background:var(--altin);color:var(--koyu)}
+.btn.bos{background:transparent;margin-left:10px}
+.plak{width:min(380px,78vw);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;background:repeating-radial-gradient(circle,#111 0 2px,#1d1d1d 2px 4px);box-shadow:0 20px 50px rgba(0,0,0,.6);animation:don 9s linear infinite;animation-play-state:paused;cursor:pointer;display:grid;place-items:center}
+.plak.caliyor{animation-play-state:running}
+.plak::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 30% 70%,rgba(255,255,255,.14) 75%,transparent 80%)}
+.etiket{width:38%;aspect-ratio:1;border-radius:50%;background:var(--bordo);border:3px solid var(--altin);display:grid;place-items:center;text-align:center;font-family:'Special Elite',monospace;font-size:clamp(.6rem,2vw,.9rem);line-height:1.25;color:var(--krem)}
+@keyframes don{to{transform:rotate(360deg)}}
+
+/* Kayan yazı */
+.kayan{background:var(--bordo);color:var(--krem);overflow:hidden;white-space:nowrap;padding:12px 0;font-family:'Special Elite',monospace;border-block:3px double var(--altin)}
+.kayan div{display:inline-block;animation:kay 35s linear infinite}
+@keyframes kay{to{transform:translateX(-50%)}}
+
+/* Genel bölüm düzeni */
+section{padding:90px 6%;max-width:1100px;margin:auto}
+.baslik{text-align:center;margin-bottom:50px}
+.baslik h2{font-size:clamp(2rem,5vw,2.8rem);color:var(--bordo)}
+.baslik p{color:var(--altin);letter-spacing:8px;margin-top:6px}
+.gizli{opacity:0;transform:translateY(32px);transition:opacity .9s,transform .9s}
+.gizli.goster{opacity:1;transform:none}
+
+/* Hikâye */
+.hikaye-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.hikaye-grid p{margin-bottom:16px;font-size:1.08rem}
+.pul{border:4px double var(--bordo);padding:30px;text-align:center;transform:rotate(3deg);background:var(--sepya);box-shadow:8px 8px 0 rgba(74,47,29,.25)}
+.pul b{display:block;font-family:'Special Elite',monospace;font-size:3.6rem;color:var(--bordo);font-weight:normal}
+.pul span{font-family:'Caveat',cursive;font-size:1.5rem}
+.sayilar{display:flex;gap:30px;margin-top:22px;flex-wrap:wrap}
+.sayilar strong{font-family:'Special Elite',monospace;font-size:2rem;color:var(--bordo);display:block;font-weight:normal}
+
+/* Koyu bölümler (menü ve rezervasyon) */
+.menu-bg{background:var(--kahve);color:var(--krem)}
+.rez-bg{background:var(--bordo);color:var(--krem)}
+.menu-bg .baslik h2,.rez-bg .baslik h2{color:var(--krem)}
+.sekmeler{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.sekme{font-family:'Special Elite',monospace;background:transparent;color:var(--krem);border:2px solid var(--altin);padding:8px 22px;cursor:pointer;font-size:1rem;transition:.3s}
+.sekme.aktif,.sekme:hover{background:var(--altin);color:var(--koyu)}
+.kart{background:var(--krem);color:var(--kahve);padding:40px;border:6px double var(--altin);max-width:760px;margin:auto}
+.panel{display:none}
+.panel.aktif{display:block;animation:giris .6s}
+@keyframes giris{from{opacity:0;transform:translateY(10px)}}
+.urun{margin-bottom:20px}
+.satir{display:flex;align-items:baseline;gap:8px;font-family:'Special Elite',monospace;font-size:1.1rem}
+.satir i{flex:1;border-bottom:2px dotted var(--altin)}
+.satir b{color:var(--bordo);font-weight:normal}
+.urun small{display:block;font-style:italic;opacity:.75}
+
+/* Galeri (foto yoksa simge görünür) */
+.galeri{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px}
+.polaroid{background:#fffaf0;padding:14px 14px 10px;box-shadow:0 8px 20px rgba(0,0,0,.28);transform:rotate(-2deg);transition:.4s;cursor:zoom-in}
+.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid:hover{transform:rotate(0) scale(1.05);z-index:2}
+.resim{position:relative;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;font-size:4.5rem;filter:sepia(.45) contrast(1.05);box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
+.resim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.resim::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 50px rgba(0,0,0,.5);pointer-events:none}
+.r1{background:linear-gradient(135deg,#8a5a3a,#3d2616)}
+.r2{background:linear-gradient(135deg,#a67c52,#5b3a22)}
+.r3{background:linear-gradient(135deg,#7a2630,#3d1319)}
+.r4{background:linear-gradient(135deg,#b8893b,#6b4a1c)}
+.r5{background:linear-gradient(135deg,#6b5a3a,#2f2616)}
+.r6{background:linear-gradient(135deg,#8c4a3a,#40201a)}
+.polaroid p{font-family:'Caveat',cursive;font-size:1.5rem;text-align:center;margin-top:8px}
+.kutu{position:fixed;inset:0;background:rgba(20,10,5,.92);z-index:60;display:none;place-items:center}
+.kutu.ac{display:grid}
+.kutu .polaroid{width:min(440px,88vw);transform:rotate(-1deg)!important;cursor:zoom-out}
+
+/* Etkinlikler */
+.etkinlikler{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.etkinlik{display:flex;gap:18px;background:#fffaf0;padding:20px;border:2px solid var(--kahve);box-shadow:6px 6px 0 var(--sepya);transition:.3s}
+.etkinlik:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--altin)}
+.tarih{min-width:78px;text-align:center;background:var(--bordo);color:var(--krem);padding:10px 6px;font-family:'Special Elite',monospace;align-self:flex-start}
+.tarih b{font-size:1.7rem;display:block;font-weight:normal;line-height:1.1}
+.tarih span{font-size:.85rem;letter-spacing:1px;color:var(--sepya)}
+.etkinlik h3{color:var(--bordo);font-size:1.25rem;margin-bottom:4px}
+
+/* Yorumlar */
+.yorumlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.yorum{background:var(--sepya);padding:30px 26px 24px;border-left:5px solid var(--bordo);position:relative}
+.yorum::before{content:'“';font-family:'Playfair Display',serif;font-size:4rem;color:var(--bordo);position:absolute;top:-4px;left:14px;line-height:1}
+.yorum p{margin-top:16px;font-style:italic}
+.yorum b{display:block;margin-top:12px;font-family:'Special Elite',monospace;font-weight:normal;color:var(--bordo)}
+
+/* Rezervasyon */
+.rez-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.rez-grid .not{font-family:'Caveat',cursive;font-size:2.2rem;line-height:1.2;color:var(--altin)}
+.rez-grid p{margin-top:14px}
+form{display:flex;flex-direction:column;gap:12px}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,textarea,select{padding:12px;font-family:'Lora',serif;font-size:1rem;border:2px solid var(--kahve);background:#fffaf0;color:var(--kahve);width:100%}
+.tesekkur{display:none;background:var(--sepya);color:var(--kahve);padding:14px;border:2px dashed var(--koyu);text-align:center}
+
+/* İletişim ve harita */
+.iletisim-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.bilgi div{margin-bottom:22px}
+.bilgi h3{color:var(--bordo);margin-bottom:4px}
+.harita{width:100%;height:100%;min-height:320px;border:6px solid #fffaf0;box-shadow:0 8px 20px rgba(0,0,0,.3);filter:sepia(.6) contrast(.95)}
+footer{background:var(--koyu);color:var(--sepya);text-align:center;padding:36px 20px;font-size:.9rem}
+footer .orn{color:var(--altin);font-size:1.4rem;letter-spacing:10px;display:block;margin-bottom:8px}
+.yukari{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--bordo);color:var(--krem);border:2px solid var(--altin);font-size:1.3rem;cursor:pointer;z-index:25;display:none}
+
+@media(max-width:900px){
+  .burger{display:block}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--koyu);padding:10px 6%}
+  nav ul.acik{display:flex}
+  nav ul a{display:block;padding:12px 0}
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:110px}
+  .hero p{margin-inline:auto}
+  .hikaye-grid,.iletisim-grid,.rez-grid{grid-template-columns:1fr}
+  .kart{padding:26px 20px}
+  .btn.bos{margin:12px 0 0}
+  .iki{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class='ilerleme' id='ilerleme'></div>
+
+<nav>
+  <a href='#' class='logo'>Bir <span>Zamanlar</span></a>
+  <button class='burger' aria-label='Menüyü aç'>☰</button>
+  <ul>
+    <li><a href='#hikaye'>Hikâyemiz</a></li>
+    <li><a href='#menu'>Menü</a></li>
+    <li><a href='#galeri'>Galeri</a></li>
+    <li><a href='#etkinlikler'>Etkinlikler</a></li>
+    <li><a href='#iletisim'>İletişim</a></li>
+    <li><a href='#rezervasyon' class='rez'>Rezervasyon</a></li>
+  </ul>
+</nav>
+
+<header class='hero'>
+  <div>
+    <div class='rozet' id='rozet'></div>
+    <small>1978'den beri, aynı köşede</small>
+    <h1>Bir Zamanlar</h1>
+    <div class='yazi-satir' id='yazan'></div>
+    <p>Eski günlerin kahvesi, bugünün sıcaklığı. Plak sesi, köz kahvesi ve bitmeyen sohbetler.</p>
+    <a href='#menu' class='btn'>Menüyü Gör</a>
+    <a href='#rezervasyon' class='btn bos'>Masa Ayırt</a>
+    <button class='btn bos' id='muzikBtn'>♪ Plağı Çal</button>
+  </div>
+  <div class='plak' title='Plağı çal'><div class='etiket'>BİR ZAMANLAR<br>★<br>33 DEVİR</div></div>
+</header>
+
+<div class='kayan'><div>
+  <span>✦ Köz kahvesi ✦ Ev yapımı tatlılar ✦ Plak köşesi ✦ Demlik çay ✦ Nostalji her yudumda ✦ </span>
+  <span>✦ Köz kahvesi ✦ Ev yapımı tatlılar ✦ Plak köşesi ✦ Demlik çay ✦ Nostalji her yudumda ✦ </span>
+</div></div>
+
+<section id='hikaye' class='gizli'>
+  <div class='baslik'><h2>Hikâyemiz</h2><p>✦ ✦ ✦</p></div>
+  <div class='hikaye-grid'>
+    <div>
+      <p>Bir Zamanlar, 1978'de mahallenin küçük bir kahvehanesi olarak açıldı. Duvarlarda yıllanmış fotoğraflar, rafta bozuk bir radyo, ocakta hiç sönmeyen bir cezve vardı.</p>
+      <p>Bugün aynı köşede, aynı tariflerle devam ediyoruz. Kahvelerimiz bakır cezvede közde pişer, tatlılarımız büyükannelerin defterlerindeki ölçülerle hazırlanır.</p>
+      <div class='sayilar'>
+        <div><strong data-say='1978'>1978</strong>kuruluş</div>
+        <div><strong data-say='3' data-ek=' nesil'>3 nesil</strong>aynı mutfak</div>
+        <div><strong data-say='40' data-ek='+'>40+</strong>eski tarif</div>
+      </div>
+    </div>
+    <div class='pul'><b>1978</b><span>Mahalle kahvehanesi</span></div>
+  </div>
+</section>
+
+<div class='menu-bg'>
+<section id='menu' class='gizli'>
+  <div class='baslik'><h2>Menümüz</h2><p>✦ ✦ ✦</p></div>
+  <div class='sekmeler'>
+    <button class='sekme aktif' data-hedef='sicak'>Sıcak İçecekler</button>
+    <button class='sekme' data-hedef='tatli'>Tatlılar</button>
+    <button class='sekme' data-hedef='atistirma'>Atıştırmalıklar</button>
+  </div>
+  <div class='kart'>
+    <div class='panel aktif' id='sicak'>
+      <div class='urun'><div class='satir'>Közde Türk Kahvesi<i></i><b>90 ₺</b></div><small>Bakır cezvede, mırra tadında</small></div>
+      <div class='urun'><div class='satir'>Dibek Kahvesi<i></i><b>100 ₺</b></div><small>Taş dibekte dövülmüş, kremamsı</small></div>
+      <div class='urun'><div class='satir'>Tavşankanı Çay<i></i><b>40 ₺</b></div><small>İnce belli bardakta, demlikten</small></div>
+      <div class='urun'><div class='satir'>Sahlep<i></i><b>110 ₺</b></div><small>Tarçınlı, kış akşamlarının tadı</small></div>
+    </div>
+    <div class='panel' id='tatli'>
+      <div class='urun'><div class='satir'>Fırın Sütlaç<i></i><b>120 ₺</b></div><small>Üstü kızarmış, ev usulü</small></div>
+      <div class='urun'><div class='satir'>Cevizli Revani<i></i><b>95 ₺</b></div><small>Şerbeti tam kıvamında</small></div>
+      <div class='urun'><div class='satir'>Kadayıf Dolması<i></i><b>130 ₺</b></div><small>Cevizli, kaymaklı</small></div>
+      <div class='urun'><div class='satir'>Bisküvili Pasta<i></i><b>110 ₺</b></div><small>Çocukluğumuzun tarifi</small></div>
+    </div>
+    <div class='panel' id='atistirma'>
+      <div class='urun'><div class='satir'>Kaşarlı Tost<i></i><b>100 ₺</b></div><small>Odun ateşinde, sucuk eklenebilir</small></div>
+      <div class='urun'><div class='satir'>Simit Tabağı<i></i><b>85 ₺</b></div><small>Peynir, zeytin ve çay ile</small></div>
+      <div class='urun'><div class='satir'>Poğaça Çeşitleri<i></i><b>60 ₺</b></div><small>Sabah taze çıkar</small></div>
+      <div class='urun'><div class='satir'>Kahvaltı Tabağı<i></i><b>220 ₺</b></div><small>Hafta sonu 09:00-12:00</small></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FOTOĞRAFLAR: index.html ile aynı klasörde foto klasörü olmalı, içinde foto1.jpg ... foto6.jpg. Dosya yoksa simge görünür. -->
+<section id='galeri' class='gizli'>
+  <div class='baslik'><h2>Albümümüzden</h2><p>✦ ✦ ✦</p></div>
+  <div class='galeri'>
+    <div class='polaroid'><div class='resim r1'>🎶<img src='foto/foto1.jpg' alt='Plak' onerror='this.remove()'></div><p>Plak akşamları</p></div>
+    <div class='polaroid'><div class='resim r2'>🍰<img src='foto/foto2.jpg' alt='Ev yapımı tatlı' onerror='this.remove()'></div><p>Büyükanne tarifi</p></div>
+    <div class='polaroid'><div class='resim r3'>🫖<img src='foto/foto3.jpg' alt='Demlikte çay' onerror='this.remove()'></div><p>Demlikte çay</p></div>
+    <div class='polaroid'><div class='resim r4'>☕<img src='foto/foto4.jpg' alt='Türk kahvesi' onerror='this.remove()'></div><p>Közde Türk kahvesi</p></div>
+    <div class='polaroid'><div class='resim r5'>📻<img src='foto/foto5.jpg' alt='Eski radyo' onerror='this.remove()'></div><p>Radyo köşesi</p></div>
+    <div class='polaroid'><div class='resim r6'>📷<img src='foto/foto6.jpg' alt='Eski fotoğraflar' onerror='this.remove()'></div><p>Sararmış anılar</p></div>
+  </div>
+</section>
+<div class='kutu' id='kutu'></div>
+
+<section id='etkinlikler' class='gizli'>
+  <div class='baslik'><h2>Etkinlikler</h2><p>✦ ✦ ✦</p></div>
+  <div class='etkinlikler'>
+    <div class='etkinlik'><div class='tarih'><b>CUM</b><span>21:00</span></div><div><h3>Plak Gecesi</h3><p>70'ler ve 80'ler Türkçe hit'leri, pikaptan canlı. Giriş ücretsiz.</p></div></div>
+    <div class='etkinlik'><div class='tarih'><b>CTS</b><span>20:00</span></div><div><h3>Eski Türk Filmleri</h3><p>Duvarda beyaz perde, elinde sıcak sahlep. Her hafta farklı bir klasik.</p></div></div>
+    <div class='etkinlik'><div class='tarih'><b>PZR</b><span>14:00</span></div><div><h3>Büyükanne Tarifleri Atölyesi</h3><p>Revani ve kadayıf yapımı. Kontenjan 10 kişi, rezervasyon gerekir.</p></div></div>
+  </div>
+</section>
+
+<section id='yorumlar' class='gizli'>
+  <div class='baslik'><h2>Eski Dostlar Yazdı</h2><p>✦ ✦ ✦</p></div>
+  <div class='yorumlar'>
+    <div class='yorum'><p>Kapıdan girince çocukluğuma döndüm. Kahve de, tatlı da tam anneannemin yaptığı gibi.</p><b>Ayşe H.</b></div>
+    <div class='yorum'><p>Plak çalarken kahve içmenin tadını unutmuştuk. Buraya her hafta geliyorum.</p><b>Mehmet K.</b></div>
+    <div class='yorum'><p>Fotoğraflar, radyo, bakır cezve... Her köşesinde bir hikâye var.</p><b>Selin D.</b></div>
+  </div>
+</section>
+
+<div class='rez-bg'>
+<section id='rezervasyon' class='gizli'>
+  <div class='baslik'><h2>Masa Ayırt</h2><p>✦ ✦ ✦</p></div>
+  <div class='rez-grid'>
+    <div>
+      <div class='not'>Sizin için bir köşe ayıralım.</div>
+      <p>Formu doldurun, mesajınız WhatsApp'ta bize ulaşsın. Cuma ve cumartesi akşamları yerimiz çabuk dolar, önceden haber vermenizi öneririz.</p>
+    </div>
+    <form id='rez'>
+      <input type='text' name='ad' placeholder='Adınız' required>
+      <div class='iki'>
+        <input type='date' name='tarih' id='tarih' required>
+        <select name='saat' required>
+          <option value=''>Saat</option>
+          <option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option><option>20:00</option><option>21:00</option>
+        </select>
+      </div>
+      <select name='kisi' required>
+        <option value=''>Kaç kişi?</option>
+        <option>1-2 kişi</option><option>3-4 kişi</option><option>5-6 kişi</option><option>7 kişi ve üzeri</option>
+      </select>
+      <textarea name='not' rows='3' placeholder='Notunuz (doğum günü, cam kenarı vb.)'></textarea>
+      <button type='submit' class='btn'>WhatsApp ile Gönder</button>
+      <div class='tesekkur' id='tesekkur'>Mesajınız hazırlandı, teşekkürler! ✉</div>
+    </form>
+  </div>
+</section>
+</div>
+
+<section id='iletisim' class='gizli'>
+  <div class='baslik'><h2>Bize Uğrayın</h2><p>✦ ✦ ✦</p></div>
+  <div class='iletisim-grid'>
+    <div class='bilgi'>
+      <div><h3>Adres</h3>Hayali Sokak No: 12<br>Kadıköy, İstanbul</div>
+      <div><h3>Çalışma Saatleri</h3>Her gün 09:00 - 23:00<br>Cuma-Cumartesi 01:00'e kadar</div>
+      <div><h3>Telefon</h3>0 (212) 000 00 00</div>
+      <div><h3>Instagram</h3>@birzamanlarkafe</div>
+    </div>
+    <!-- HARİTA: q= kısmındaki yazıyı gerçek adresinle değiştir. -->
+    <iframe class='harita' title='Harita' loading='lazy' src='https://maps.google.com/maps?q=Kad%C4%B1k%C3%B6y%2C%20%C4%B0stanbul&output=embed'></iframe>
+  </div>
+</section>
+
+<footer>
+  <span class='orn'>✦ ✦ ✦</span>
+  © 2026 Bir Zamanlar Kafe · Eski günlerin kahvesi
+    <br><small>Müzik: Streetlight Serenade, Shane Ivers · silvermansound.com · CC BY 4.0</small>
+</footer>
+<button class='yukari' id='yukari' aria-label='Yukarı çık'>↑</button>
+
+<!-- MÜZİK: index.html ile aynı klasörde muzik klasörü olmalı, içinde sarki.mp3 -->
+<audio id='sarki' src='muzik/sarki.mp3' loop></audio>
+
+<script>
+// Mobil menü
+const burger = document.querySelector('.burger');
+const liste = document.querySelector('nav ul');
+burger.addEventListener('click', () => liste.classList.toggle('acik'));
+liste.querySelectorAll('a').forEach(a => a.addEventListener('click', () => liste.classList.remove('acik')));
+
+// Menü sekmeleri
+document.querySelectorAll('.sekme').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.sekme, .panel').forEach(e => e.classList.remove('aktif'));
+  b.classList.add('aktif');
+  document.getElementById(b.dataset.hedef).classList.add('aktif');
+}));
+
+// Sayı sayma animasyonu
+function say(el) {
+  const hedef = +el.dataset.say;
+  const adim = Math.max(1, Math.ceil(hedef / 60));
+  let n = 0;
+  const t = setInterval(() => {
+    n = Math.min(hedef, n + adim);
+    el.textContent = n + (el.dataset.ek || '');
+    if (n >= hedef) clearInterval(t);
+  }, 25);
+}
+
+// Kaydırınca beliren bölümler
+const gozlem = new IntersectionObserver(kayitlar => kayitlar.forEach(k => {
+  if (k.isIntersecting) {
+    k.target.classList.add('goster');
+    k.target.querySelectorAll('[data-say]').forEach(say);
+    gozlem.unobserve(k.target);
+  }
+}), { threshold: 0.12 });
+document.querySelectorAll('.gizli').forEach(e => gozlem.observe(e));
+
+// Daktilo efekti
+const kelimeler = ['köz kahvesi', 'plak sesi', 'büyükanne tarifi', 'bitmeyen sohbet'];
+const yazan = document.getElementById('yazan');
+let ki = 0, hi = 0, siliyor = false;
+function daktilo() {
+  const k = kelimeler[ki];
+  hi += siliyor ? -1 : 1;
+  yazan.textContent = k.slice(0, hi);
+  let bekle = siliyor ? 50 : 110;
+  if (!siliyor && hi === k.length) { siliyor = true; bekle = 1400; }
+  else if (siliyor && hi === 0) { siliyor = false; ki = (ki + 1) % kelimeler.length; bekle = 300; }
+  setTimeout(daktilo, bekle);
+}
+daktilo();
+
+// Açık / kapalı rozeti (09:00 - 23:00)
+const saat = new Date().getHours();
+const acik = saat >= 9 && saat < 23;
+const rozet = document.getElementById('rozet');
+rozet.textContent = acik ? '● Şu an açığız' : '● Şu an kapalıyız, yarın 09:00';
+rozet.classList.add(acik ? 'yesil' : 'kirmizi');
+
+// Plak müziği: plağa ya da butona tıklayınca çalar
+const sarki = document.getElementById('sarki');
+const plak = document.querySelector('.plak');
+const muzikBtn = document.getElementById('muzikBtn');
+function cal() {
+  if (sarki.paused) {
+    sarki.volume = 0.35;
+    sarki.play().then(() => {
+      plak.classList.add('caliyor');
+      muzikBtn.textContent = '♪ Plağı Durdur';
+    }).catch(() => {});
+  } else {
+    sarki.pause();
+    plak.classList.remove('caliyor');
+    muzikBtn.textContent = '♪ Plağı Çal';
+  }
+}
+plak.addEventListener('click', cal);
+muzikBtn.addEventListener('click', cal);
+
+// Galeri büyütme
+const kutu = document.getElementById('kutu');
+document.querySelectorAll('.polaroid').forEach(p => p.addEventListener('click', () => {
+  kutu.innerHTML = p.outerHTML;
+  kutu.classList.add('ac');
+}));
+kutu.addEventListener('click', () => kutu.classList.remove('ac'));
+
+// Kaydırma çubuğu ve yukarı çık butonu
+const yukari = document.getElementById('yukari');
+window.addEventListener('scroll', () => {
+  const oran = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  document.getElementById('ilerleme').style.width = (oran * 100) + '%';
+  yukari.style.display = window.scrollY > 600 ? 'block' : 'none';
+});
+yukari.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Rezervasyon: WhatsApp mesajı hazırlar (numarayı kendi numarana çevir)
+document.getElementById('tarih').min = new Date().toISOString().split('T')[0];
+const rez = document.getElementById('rez');
+rez.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = new FormData(rez);
+  let mesaj = 'Merhaba, Bir Zamanlar için masa ayırtmak istiyorum.\nAd: ' + v.get('ad') + '\nTarih: ' + v.get('tarih') + ' ' + v.get('saat') + '\nKişi: ' + v.get('kisi');
+  if (v.get('not')) mesaj += '\nNot: ' + v.get('not');
+  window.open('https://wa.me/905000000000?text=' + encodeURIComponent(mesaj), '_blank');
+  document.getElementById('tesekkur').style.display = 'block';
+});
+</script>
+</body>
+</html>
